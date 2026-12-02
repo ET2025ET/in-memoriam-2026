@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>In Memoriam, 2026</title>
+  <meta name="description" content="A quiet memorial for names 2026 took. You may light a candle if you are passing through.">
+  <style>
+    :root {
+      --bg: #0c0a08;
+      --bg-2: #16110c;
+      --text: #f3eadc;
+      --muted: #b5a894;
+      --line: rgba(243, 234, 220, 0.14);
+      --glow: #ff7a18;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 100%, rgba(255, 122, 24, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 1.0625rem;
+    }
+    .page {
+      width: min(42rem, 100%);
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    header { text-align: center; }
+    .kicker {
+      font-family: system-ui, -apple-system, sans-serif;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    h1 {
+      font-weight: normal;
+      font-size: clamp(1.75rem, 6vw, 2.5rem);
+      margin: 0 0 1.25rem;
+      line-height: 1.2;
+    }
+    .lead {
+      margin: 0 auto 2rem;
+      max-width: 34rem;
+      color: #e8dcc8;
+    }
+    .names {
+      list-style: none;
+      margin: 0 0 2.5rem;
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      gap: 0.55rem 1.25rem;
+    }
+    .names li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: baseline;
+    }
+    .names .who { font-style: italic; }
+    .names .age {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-style: normal;
+      white-space: nowrap;
+    }
+    .names .center .who { font-style: normal; font-weight: 600; }
+    .memorial-candles,
+    .visitor-candles {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem 1rem;
+      min-height: 7.5rem;
+      align-items: flex-end;
+    }
+    .candle {
+      width: 2.25rem;
+      height: 6.5rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .flame {
+      width: 0.7rem;
+      height: 1.15rem;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: radial-gradient(circle at 50% 70%, #fff6c8 0 25%, #ffd166 40%, var(--glow) 100%);
+      box-shadow: 0 0 10px 4px rgba(255, 154, 40, 0.55), 0 0 24px 8px rgba(255, 122, 24, 0.28);
+      animation: flicker 1.6s ease-in-out infinite;
+      transform-origin: 50% 100%;
+      margin-bottom: 0.15rem;
+      opacity: 0;
+    }
+    .candle.lit .flame { opacity: 1; }
+    .wick {
+      width: 0.12rem;
+      height: 0.45rem;
+      background: #3a2a18;
+      border-radius: 1px;
+    }
+    .wax {
+      width: 1.05rem;
+      height: 3.4rem;
+      background: linear-gradient(180deg, #f7efe0 0%, #e6d3b0 55%, #c9b089 100%);
+      border-radius: 0.2rem 0.2rem 0.15rem 0.15rem;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18), 0 8px 16px rgba(0,0,0,0.35);
+    }
+    .holder {
+      width: 1.55rem;
+      height: 0.35rem;
+      margin-top: 0.1rem;
+      background: #6a5438;
+      border-radius: 0.1rem;
+    }
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); filter: brightness(1); }
+      40% { transform: scale(1.06, 0.94) rotate(2deg); filter: brightness(1.12); }
+      70% { transform: scale(0.96, 1.05) rotate(-1deg); filter: brightness(0.92); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flame { animation: none; }
+    }
+    .act { text-align: center; margin-top: 2.25rem; }
+    .act p {
+      color: var(--muted);
+      margin: 0 0 1rem;
+      font-size: 1rem;
+    }
+    #count {
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #e8dcc8;
+      margin: 0 0 1.1rem;
+      font-size: 1rem;
+      min-height: 1.5em;
+    }
+    button {
+      appearance: none;
+      border: 1px solid rgba(243, 234, 220, 0.28);
+      background: var(--bg-2);
+      color: var(--text);
+      font: inherit;
+      font-size: 1.0625rem;
+      padding: 0.85rem 1.4rem;
+      min-height: 44px;
+      min-width: 12rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    button:hover, button:focus-visible {
+      border-color: rgba(255, 183, 77, 0.7);
+      box-shadow: 0 0 24px rgba(255, 122, 24, 0.18);
+      outline: none;
+    }
+    button[disabled] { cursor: default; opacity: 0.85; }
+    .note {
+      margin-top: 2.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    @media (min-width: 768px) {
+      .page { padding: 4rem 2rem 5rem; }
+      .names { grid-template-columns: 1fr 1fr; }
+      .names .center { grid-column: 1 / -1; justify-content: center; gap: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="kicker">In memoriam</p>
+      <h1>The names 2026 took</h1>
+      <p class="lead">Warren Buffett died on December 1, at 96. He stood among others the year also took. If you are passing through, you may light a candle.</p>
+    </header>
+    <ul class="names">
+      <li class="center"><span class="who">Warren Buffett</span><span class="age">96</span></li>
+      <li><span class="who">Dolly Parton</span><span class="age">80</span></li>
+      <li><span class="who">Michael Caine</span><span class="age">93</span></li>
+      <li><span class="who">Robert Duvall</span><span class="age">95</span></li>
+      <li><span class="who">Patrick Stewart</span><span class="age">86</span></li>
+      <li><span class="who">Jesse Jackson</span><span class="age">84</span></li>
+      <li><span class="who">Gloria Steinem</span><span class="age">92</span></li>
+      <li><span class="who">Yayoi Kusama</span><span class="age">97</span></li>
+      <li><span class="who">Valentino Garavani</span><span class="age">93</span></li>
+      <li><span class="who">King Harald V</span><span class="age">89</span></li>
+      <li><span class="who">Cuauhtémoc Cárdenas</span><span class="age">92</span></li>
+      <li><span class="who">Abdullah Ibrahim</span><span class="age">91</span></li>
+    </ul>
+    <div class="memorial-candles" aria-hidden="true" id="memorial"></div>
+    <div class="act">
+      <p id="count">Candles lit: —</p>
+      <p id="status">If you are passing through, light one candle.</p>
+      <button type="button" id="light">Light a candle</button>
+    </div>
+    <div class="visitor-candles" id="visitors" aria-live="polite"></div>
+    <p class="note">A quiet memorial. Each visitor may light one candle. The running total is shared.</p>
+  </main>
+  <script>
+    const KEY = "in-memoriam-2026-candle";
+    const NS = "firstlastes";
+    const COUNTER = "in-memoriam-2026-candles";
+    const BASE = "https://abacus.jasoncameron.dev";
+    const memorial = document.getElementById("memorial");
+    const visitors = document.getElementById("visitors");
+    const button = document.getElementById("light");
+    const status = document.getElementById("status");
+    const countEl = document.getElementById("count");
+
+    function candleEl(lit) {
+      const el = document.createElement("div");
+      el.className = "candle" + (lit ? " lit" : "");
+      el.innerHTML = '<div class="flame"></div><div class="wick"></div><div class="wax"></div><div class="holder"></div>';
+      return el;
+    }
+    for (let i = 0; i < 12; i++) memorial.appendChild(candleEl(true));
+
+    function alreadyLit() {
+      try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; }
+    }
+    function formatCount(n) {
+      const num = Number(n) || 0;
+      const label = num === 1 ? "candle has been lit" : "candles have been lit";
+      return num.toLocaleString("en-US") + " " + label + ".";
+    }
+    function showVisitorCandle() {
+      visitors.innerHTML = "";
+      visitors.appendChild(candleEl(true));
+      button.disabled = true;
+      button.textContent = "Your candle is lit";
+      status.textContent = "Thank you. Your candle is burning.";
+    }
+
+    async function readCount() {
+      const res = await fetch(BASE + "/get/" + NS + "/" + COUNTER, { cache: "no-store" });
+      if (res.status === 404) return 0;
+      if (!res.ok) throw new Error("read failed");
+      const data = await res.json();
+      return Number(data.value) || 0;
+    }
+    async function hitCount() {
+      const res = await fetch(BASE + "/hit/" + NS + "/" + COUNTER, { cache: "no-store" });
+      if (!res.ok) throw new Error("hit failed");
+      const data = await res.json();
+      return Number(data.value) || 0;
+    }
+
+    readCount().then(function (n) {
+      countEl.textContent = formatCount(n);
+    }).catch(function () {
+      countEl.textContent = "The shared count is temporarily unavailable.";
+    });
+
+    if (alreadyLit()) showVisitorCandle();
+
+    button.addEventListener("click", async function () {
+      if (alreadyLit() || button.disabled) return;
+      button.disabled = true;
+      try {
+        const n = await hitCount();
+        try { localStorage.setItem(KEY, "1"); } catch (e) {}
+        countEl.textContent = formatCount(n);
+        showVisitorCandle();
+      } catch (e) {
+        button.disabled = false;
+        status.textContent = "The candle could not be counted just now. Please try again.";
+      }
+    });
+  </script>
+</body>
+</html>
