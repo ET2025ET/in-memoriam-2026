@@ -171,6 +171,39 @@
       font-size: 0.875rem;
       font-family: system-ui, -apple-system, sans-serif;
     }
+
+    .letter {
+      margin: 0 0 2.5rem;
+      padding: 1.35rem 1.15rem 1.5rem;
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+    .letter h2 {
+      font-weight: normal;
+      font-size: clamp(1.35rem, 4.5vw, 1.75rem);
+      margin: 0 0 0.4rem;
+    }
+    .letter .byline {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.875rem;
+    }
+    .letter a {
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.7rem 1.2rem;
+      border: 1px solid rgba(243, 234, 220, 0.28);
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .letter a:hover, .letter a:focus-visible {
+      border-color: rgba(255, 183, 77, 0.7);
+      outline: none;
+    }
     @media (min-width: 768px) {
       .page { padding: 4rem 2rem 5rem; }
       .names { grid-template-columns: 1fr 1fr; }
@@ -199,6 +232,11 @@
       <li><span class="who">Cuauhtémoc Cárdenas</span><span class="age">92</span></li>
       <li><span class="who">Abdullah Ibrahim</span><span class="age">91</span></li>
     </ul>
+    <section class="letter">
+      <h2>A Few Final Thoughts</h2>
+      <p class="byline">Warren Buffett · November 10, 2025</p>
+      <a href="https://www.berkshirehathaway.com/news/nov1025.pdf">Read the English original</a>
+    </section>
     <div class="memorial-candles" aria-hidden="true" id="memorial"></div>
     <div class="act">
       <p id="count">Candles lit: —</p>
